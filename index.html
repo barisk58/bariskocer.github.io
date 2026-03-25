@@ -1,15 +1,475 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <title>Meine Website</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reisehelfer</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .card:hover img { transform: scale(1.05); transition: transform 0.3s ease; }
+    </style>
 </head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-yellow-50">
 
-<body>
-  <h1>Hallo Baris 🚀</h1>
-  <p>Meine erste Website funktioniert!</p>
+<!-- Navigation -->
+<header class="bg-gradient-to-r from-blue-700 via-blue-500 to-purple-600 text-white shadow-xl relative">
+    <!-- Sanfter Lichtschein -->
+    <div class="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-white/10 opacity-20 animate-pulse"></div>
 
-  <h2>Über mich</h2>
-  <p>Ich studiere Wirtschaftsingenieurwesen.</p>
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center py-4 relative z-10">
+        <h1 class="text-3xl font-extrabold tracking-wide hover:scale-105 hover:text-yellow-300 transition-transform duration-300">
+            <a href="index.html">🌍 Reisehelfer</a>
+        </h1>
+        <nav class="space-x-6 hidden md:flex text-lg font-medium">
+            <a href="index.html" class="hover:text-yellow-300 transition-colors duration-300">Startseite</a>
+            <a href="#continent-section" class="hover:text-yellow-300 transition-colors duration-300">Kontinente</a>
+            <a href="#kontakt" class="hover:text-yellow-300 transition-colors duration-300">Kontakt</a>
+        </nav>
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="md:hidden focus:outline-none hover:scale-110 transition-transform duration-200">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden flex-col bg-blue-700/95 px-6 pb-4 md:hidden z-10">
+        <a href="index.html" class="py-2 hover:text-yellow-300 transition-colors">Startseite</a>
+        <a href="#continent-section" class="py-2 hover:text-yellow-300 transition-colors">Kontinente</a>
+        <a href="#kontakt" class="py-2 hover:text-yellow-300 transition-colors">Kontakt</a>
+    </div>
+</header>
+
+
+<!-- Hero-Bereich -->
+<section class="relative bg-gradient-to-r from-blue-700 to-indigo-700 text-white pt-24 pb-32 ">
+    <img src="https://www.wikinger-reisen.de/bilder/reiseuebersicht/wanderreise-tuerkei-wikinger-reisen-top.webp" alt="Reisen" class="absolute inset-0 w-full h-full object-cover opacity-90">
+    <div class="relative text-center max-w-2xl mx-auto px-4">
+        <h2 class="text-5xl md:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 via-white to-blue-300 drop-shadow-lg">
+            Dein Reisehelfer
+        </h2>
+        <p class="text-lg mt-4 text-white/80">
+            Entdecke beeindruckende Reiseziele, Sehenswürdigkeiten und Geheimtipps weltweit.
+        </p>
+
+        <a href="#continent-section" class="mt-6 inline-block bg-yellow-400 text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-500">✈ Jetzt entdecken</a>
+    </div>
+</section>
+
+<!-- Filter und Suche -->
+<section id="continent-section" class="max-w-7xl mx-auto p-6 flex flex-col md:flex-row items-center justify-between gap-4 mt-4">
+    <div class="flex gap-2 flex-wrap justify-center">
+        <button class="filter-btn px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700" data-filter="alle">Alle</button>
+        <button class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-800 hover:bg-gray-300" data-filter="europa">Europa</button>
+        <button class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-800 hover:bg-gray-300" data-filter="asien">Asien</button>
+        <button class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-800 hover:bg-gray-300" data-filter="amerika">Amerika</button>
+        <button class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-800 hover:bg-gray-300" data-filter="afrika">Afrika</button>
+        <button class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-800 hover:bg-gray-300" data-filter="australien">Australien</button>
+    </div>
+    <input id="searchInput" type="text" placeholder="Suche nach Land..." class="border border-gray-300 rounded-lg p-2 w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+</section>
+
+<!-- Länder -->
+<main class="max-w-7xl mx-auto p-8">
+    <h2 class="text-3xl font-bold mb-10 text-center text-gray-800">Länder entdecken</h2>
+    <div id="countryGrid" class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Italien -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="europa" onclick="goToDetail('Italien')">
+            <img src="https://localpedia.de/wp-content/uploads/2017/02/italien-440095129.jpg" alt="Italien" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-red-600 mb-2">Italien</h3>
+                <p class="text-gray-700 text-sm">Kolosseum, Venedig, Toskana, Schiefer Turm von Pisa und Amalfiküste.</p>
+            </div>
+        </div>
+
+        <!-- Japan -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="asien" onclick="goToDetail('Japan')">
+            <img src="https://www.lonelyplanet.de/fileadmin/media/lp/Magazin/Reportagen/Goldmann_Artikel/Japan-Naturwunder/shutterstockRF_623451695.jpg" alt="Japan" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-pink-600 mb-2">Japan</h3>
+                <p class="text-gray-700 text-sm">Tempel in Kyoto, Tokios Neonlichter, Mount Fuji und Kirschblüte.</p>
+            </div>
+        </div>
+
+        <!-- Brasilien -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="amerika" onclick="goToDetail('Brasilien')">
+            <img src="https://media.vaticannews.va/media/content/dam-archive/vaticannews/multimedia/2021/10/11/AdobeStock_109601187AEM.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.1500.844.jpeg" alt="Brasilien" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-green-600 mb-2">Brasilien</h3>
+                <p class="text-gray-700 text-sm">Christusstatue, Amazonas, Karneval, Pantanal und Iguazú-Wasserfälle.</p>
+            </div>
+        </div>
+
+        <!-- Deutschland -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="europa" onclick="goToDetail('Deutschland')">
+            <img src="https://www.interhome.de/upload/travelguide/12875/responsive-images/schwarzwald-schoenste-orte___responsive_1000_370.jpg" alt="Deutschland" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-yellow-600 mb-2">Deutschland</h3>
+                <p class="text-gray-700 text-sm">Berlin, Schwarzwald, Schloss Neuschwanstein und Oktoberfest.</p>
+            </div>
+        </div>
+
+        <!-- Frankreich -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="europa" onclick="goToDetail('Frankreich')">
+            <img src="https://eu-images.contentstack.com/v3/assets/blte218090c2a6fb1e2/blt68b32dea62e41e69/66c44d27af393acbd1c55ad2/frankreich-paris-eiffelturm-klein-g-1145422105.jpg?auto=webp&width=768&quality=70" alt="Frankreich" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-blue-600 mb-2">Frankreich</h3>
+                <p class="text-gray-700 text-sm">Eiffelturm, Provence, Bordeaux, Biarritz und Schloss Versailles.</p>
+            </div>
+        </div>
+
+        <!-- Kanada -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="amerika" onclick="goToDetail('Kanada')">
+            <img src="https://wedesigntrips.com/country/kanada/199986/image-thumb__199986__BlogDetail/kanada-yoho-nationalpark-emerald-lake-berge~-~media--aa5d92e7--query.webp" alt="Kanada" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-red-500 mb-2">Kanada</h3>
+                <p class="text-gray-700 text-sm">Niagarafälle, Rocky Mountains, Toronto und Vancouver.</p>
+            </div>
+        </div>
+
+        <!-- Ägypten -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="afrika" onclick="goToDetail('Ägypten')">
+            <img src="https://cdn.urlaubsguru.de/wp-content/uploads/2017/01/iStock-96318973-1200x335.jpg" alt="Ägypten" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-orange-600 mb-2">Ägypten</h3>
+                <p class="text-gray-700 text-sm">Pyramiden von Gizeh, Nilkreuzfahrten, Kairo und Rotes Meer.</p>
+            </div>
+        </div>
+
+        <!-- Australien -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="australien" onclick="goToDetail('Australien')">
+            <img src="https://www.americanexpress.com/de-de/amexcited/media/webp/de-de/amexcited/media/cache/article_intro_hero/cms/2022/12/Sydney-2-GettyImages-646880230.webp?516375" alt="Australien" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-purple-600 mb-2">Australien</h3>
+                <p class="text-gray-700 text-sm">Great Barrier Reef, Sydney Opernhaus und Traumstrände.</p>
+            </div>
+        </div>
+        <!-- USA -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="amerika" onclick="goToDetail('USA')">
+            <img src="https://www.gebeco.de/wp-content/uploads/2024/06/USA_New-York_HeS-1.jpg" alt="USA" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-blue-800 mb-2">USA</h3>
+                <p class="text-gray-700 text-sm">New York, Grand Canyon, Miami, San Francisco und Nationalparks.</p>
+            </div>
+        </div>
+
+        <!-- Südafrika -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="afrika" onclick="goToDetail('Südafrika')">
+            <img src="https://images.prod.bumorca.cloud.fcse.io/X2rHDhybR8v-h2PDBD8CEA6gMJQ=/1196x590/storage.googleapis.com%2Fbumorca-bum-prod%2Fbum-cms%2FGeo%2FAfrika%2FSüdafrika%2Fafrika-suedafrika-kapstadt-panoramabild-berge.jpg" alt="Südafrika" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-green-800 mb-2">Südafrika</h3>
+                <p class="text-gray-700 text-sm">Kapstadt, Garden Route, Safari, Tafelberg und Weinanbaugebiete.</p>
+            </div>
+        </div>
+
+        <!-- Thailand -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="asien" onclick="goToDetail('Thailand')">
+            <img src="https://www.the-family-project.com/hs-fs/hubfs/Thailand/Thailand-paradies-fuer-familien.jpg?width=2880&height=1920&name=Thailand-paradies-fuer-familien.jpg" alt="Thailand" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-pink-500 mb-2">Thailand</h3>
+                <p class="text-gray-700 text-sm">Bangkok, Chiang Mai, Phuket, Tempel, Streetfood und Strände.</p>
+            </div>
+        </div>
+
+        <!-- Türkei -->
+        <div class="card bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:shadow-2xl cursor-pointer" data-category="asien" onclick="goToDetail('Türkei')">
+            <img src="https://i0.gmx.ch/image/000/40161000%2cpd=1%2cf=responsive169-w1900/tuerkei-urlaub-reisen-guenstig-reisen.webp" alt="Türkei" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 class="text-xl font-bold text-red-700 mb-2">Türkei</h3>
+                <p class="text-gray-700 text-sm">Istanbul, Kappadokien, Türkische Riviera, Pamukkale und Moscheen.</p>
+            </div>
+        </div>
+
+    </div>
+</main>
+<!-- FAQ-Bereich -->
+<section id="faq" class="max-w-4xl mx-auto p-8 mt-16 bg-white rounded-2xl shadow-md">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">FAQ – Häufige Fragen</h2>
+    <div class="space-y-4">
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left px-4 py-3 flex justify-between items-center font-semibold text-gray-700 hover:bg-gray-100 focus:outline-none faq-toggle">
+                Brauche ich ein Visum für Japan?
+                <span class="text-xl">+</span>
+            </button>
+            <div class="faq-content text-gray-600 px-4" style="max-height:0; overflow:hidden;">
+                Für viele Länder (z. B. Deutschland) ist bei einem Aufenthalt bis zu 90 Tagen kein Visum für Japan erforderlich.
+            </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left px-4 py-3 flex justify-between items-center font-semibold text-gray-700 hover:bg-gray-100 focus:outline-none faq-toggle">
+                Wann ist die beste Reisezeit für Italien?
+                <span class="text-xl">+</span>
+            </button>
+            <div class="faq-content text-gray-600 px-4" style="max-height:0; overflow:hidden;">
+                Die beste Reisezeit für Italien ist von Mai bis September.
+            </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left px-4 py-3 flex justify-between items-center font-semibold text-gray-700 hover:bg-gray-100 focus:outline-none faq-toggle">
+                Wie finde ich günstige Flüge?
+                <span class="text-xl">+</span>
+            </button>
+            <div class="faq-content text-gray-600 px-4" style="max-height:0; overflow:hidden;">
+                Nutze Vergleichsportale wie Check24 oder Skyscanner und buche frühzeitig.
+            </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left px-4 py-3 flex justify-between items-center font-semibold text-gray-700 hover:bg-gray-100 focus:outline-none faq-toggle">
+                Welche Impfungen brauche ich für Ägypten?
+                <span class="text-xl">+</span>
+            </button>
+            <div class="faq-content text-gray-600 px-4" style="max-height:0; overflow:hidden;">
+                Standardimpfungen wie Tetanus oder Hepatitis A werden empfohlen.
+            </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left px-4 py-3 flex justify-between items-center font-semibold text-gray-700 hover:bg-gray-100 focus:outline-none faq-toggle">
+                Wie sicher ist eine Reise nach Brasilien?
+                <span class="text-xl">+</span>
+            </button>
+            <div class="faq-content text-gray-600 px-4" style="max-height:0; overflow:hidden;">
+                In touristischen Regionen ist Brasilien sicher, wenn man grundlegende Vorsichtsmaßnahmen einhält.
+            </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left px-4 py-3 flex justify-between items-center font-semibold text-gray-700 hover:bg-gray-100 focus:outline-none faq-toggle">
+                Benötige ich ein ESTA für die Einreise in die USA?
+                <span class="text-xl">+</span>
+            </button>
+            <div class="faq-content text-gray-600 px-4" style="max-height:0; overflow:hidden;">
+                Ja, deutsche Staatsbürger benötigen für touristische Reisen ein gültiges ESTA-Visum, das online beantragt werden kann.
+            </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left px-4 py-3 flex justify-between items-center font-semibold text-gray-700 hover:bg-gray-100 focus:outline-none faq-toggle">
+                Was sollte ich bei Reisen nach Thailand beachten?
+                <span class="text-xl">+</span>
+            </button>
+            <div class="faq-content text-gray-600 px-4" style="max-height:0; overflow:hidden;">
+                In Thailand gelten kulturelle Verhaltensregeln, besonders beim Besuch von Tempeln. Leichte Kleidung und Insektenschutz sind empfehlenswert.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Interaktive Inhalte -->
+<section id="interactive-content" class="max-w-4xl mx-auto p-8 mt-16 bg-white rounded-2xl shadow-md">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Interaktive Inhalte</h2>
+
+    <!-- Quiz -->
+    <div id="quiz-section" class="mb-10">
+        <h3 class="text-2xl font-semibold text-gray-700 mb-4 text-center">Quiz: Welches Reiseziel passt zu dir?</h3>
+        <div id="quiz-container" class="space-y-6 text-center">
+            <p id="quiz-question" class="text-lg font-medium">Frage wird geladen...</p>
+            <div id="quiz-options" class="flex flex-col items-center space-y-2"></div>
+            <button id="next-question" class="hidden mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Nächste Frage</button>
+        </div>
+        <div id="quiz-result" class="hidden mt-6 text-center text-lg font-bold text-green-600"></div>
+        <button id="restart-quiz" class="hidden mt-4 bg-yellow-400 text-gray-900 px-4 py-2 rounded-lg hover:bg-yellow-500">🔄 Quiz wiederholen</button>
+    </div>
+
+    <!-- Umfrage -->
+    <div id="survey-section">
+        <h3 class="text-2xl font-semibold text-gray-700 mb-4 text-center">Kleine Umfrage</h3>
+        <p class="text-center text-gray-600 mb-4">Wohin planst du als Nächstes zu reisen?</p>
+        <form id="survey-form" class="flex flex-col items-center space-y-3">
+            <input type="text" id="survey-answer" placeholder="Gib dein Reiseziel ein..." class="border border-gray-300 rounded-lg p-2 w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button type="submit" class="bg-yellow-400 text-gray-900 px-4 py-2 rounded-lg hover:bg-yellow-500">Abschicken</button>
+        </form>
+        <p id="survey-message" class="hidden mt-3 text-green-600 font-medium text-center"></p>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script>
+    // Quiz-Daten
+    const quizQuestions = [
+        {
+            question: "Welches Wetter bevorzugst du?",
+            options: ["Sonnig und warm", "Kühl und frisch", "Exotisch und tropisch", "Gemäßigt und sonnig"],
+            scores: ["Italien", "Deutschland", "Thailand", "Türkei"]
+        },
+        {
+            question: "Welche Art von Urlaub magst du?",
+            options: ["Strandurlaub", "Städtetrip", "Abenteuer", "Roadtrip"],
+            scores: ["Australien", "Frankreich", "Südafrika", "USA"]
+        },
+        {
+            question: "Wie wichtig ist dir das Essen im Urlaub?",
+            options: ["Sehr wichtig", "Mittelmäßig wichtig", "Nicht so wichtig", "Ich liebe Street Food"],
+            scores: ["Italien", "Japan", "Ägypten", "Thailand"]
+        },
+        {
+            question: "Welche Kultur fasziniert dich?",
+            options: ["Asiatisch", "Europäisch", "Lateinamerikanisch", "Orientalisch"],
+            scores: ["Japan", "Deutschland", "Brasilien", "Türkei"]
+        },
+        {
+            question: "Wie reist du am liebsten?",
+            options: ["Mit Freunden", "Alleine", "Familienurlaub", "Mit dem Mietwagen"],
+            scores: ["Kanada", "Australien", "Italien", "USA"]
+        }
+    ];
+
+    let currentQuestion = 0;
+    let selectedDestinations = [];
+
+    const questionElement = document.getElementById("quiz-question");
+    const optionsContainer = document.getElementById("quiz-options");
+    const nextButton = document.getElementById("next-question");
+    const resultContainer = document.getElementById("quiz-result");
+    const restartButton = document.getElementById("restart-quiz");
+
+    function loadQuestion() {
+        const q = quizQuestions[currentQuestion];
+        questionElement.textContent = q.question;
+        optionsContainer.innerHTML = "";
+        q.options.forEach((option, index) => {
+            const btn = document.createElement("button");
+            btn.textContent = option;
+            btn.className = "w-64 bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg text-gray-800 font-medium";
+            btn.addEventListener("click", () => {
+                selectedDestinations.push(q.scores[index]);
+                nextButton.classList.remove("hidden");
+            });
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    nextButton.addEventListener("click", () => {
+        currentQuestion++;
+        nextButton.classList.add("hidden");
+        if (currentQuestion < quizQuestions.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    });
+
+    function showResult() {
+        const counts = {};
+        selectedDestinations.forEach(dest => counts[dest] = (counts[dest] || 0) + 1);
+        const result = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+        resultContainer.textContent = `Dein ideales Reiseziel: ${result}! 🌍`;
+        resultContainer.classList.remove("hidden");
+        questionElement.classList.add("hidden");
+        optionsContainer.classList.add("hidden");
+        nextButton.classList.add("hidden");
+        restartButton.classList.remove("hidden");
+    }
+
+    restartButton.addEventListener("click", () => {
+        currentQuestion = 0;
+        selectedDestinations = [];
+        resultContainer.classList.add("hidden");
+        questionElement.classList.remove("hidden");
+        optionsContainer.classList.remove("hidden");
+        restartButton.classList.add("hidden");
+        loadQuestion();
+    });
+
+    loadQuestion();
+
+
+    // Umfrage
+    const surveyForm = document.getElementById("survey-form");
+    const surveyInput = document.getElementById("survey-answer");
+    const surveyMessage = document.getElementById("survey-message");
+
+    surveyForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const destination = surveyInput.value.trim();
+        if (destination) {
+            surveyMessage.textContent = `Danke! Wir haben dein Reiseziel „${destination}“ gespeichert.`;
+            surveyMessage.classList.remove("hidden");
+            surveyInput.value = "";
+        }
+    });
+</script>
+
+<!-- Kontakt -->
+<section id="kontakt" class="max-w-7xl mx-auto p-8 bg-white rounded-2xl shadow-md mt-16">
+    <h2 class="text-3xl font-bold text-gray-800 mb-4">Kontakt</h2>
+    <p class="text-gray-700 mb-4">
+        Du hast Fragen oder Feedback? Schreibe uns eine E-Mail.
+    </p>
+    <a href="mailto:info@reisehelfer.de" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+        📧 E-Mail senden
+    </a>
+</section>
+
+<footer class="bg-gray-100 text-center text-gray-600 text-sm p-4 mt-10">
+    © 2025 Reisehelfer – Entdecke die Welt mit uns.
+</footer>
+
+<!-- JS -->
+<script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const searchInput = document.getElementById('searchInput');
+
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('bg-blue-600', 'text-white'));
+            btn.classList.add('bg-blue-600', 'text-white');
+
+            const filter = btn.getAttribute('data-filter');
+            cards.forEach(card => {
+                card.style.display = (filter === 'alle' || card.dataset.category === filter) ? 'block' : 'none';
+            });
+        });
+    });
+
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase();
+        cards.forEach(card => {
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            card.style.display = title.includes(query) ? 'block' : 'none';
+        });
+    });
+
+    function goToDetail(country) {
+        window.location.href = `detail.html?country=${country}`;
+    }
+    // FAQ-Toggle
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+        button.addEventListener('click', () => {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('span');
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                icon.textContent = '+';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.textContent = '–';
+            }
+        });
+    });
+</script>
 </body>
 </html>
+
+
+
+
+
+
+
