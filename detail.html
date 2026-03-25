@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reisehelfer – Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    .star { color: #fbbf24; }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      height: 10rem;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 0.5rem;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      font-size: 0.875rem;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-caption {
+      opacity: 1;
+    }
+  </style>
+
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-yellow-50 min-h-screen flex flex-col">
+
+<!-- Navigation -->
+<header class="bg-gradient-to-r from-blue-700 via-blue-500 to-purple-600 text-white shadow-xl relative">
+  <!-- Sanfter Lichtschein -->
+  <div class="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-white/10 opacity-20 animate-pulse"></div>
+
+  <div class="max-w-7xl mx-auto px-6 flex justify-between items-center py-4 relative z-10">
+    <h1 class="text-3xl font-extrabold tracking-wide hover:scale-105 hover:text-yellow-300 transition-transform duration-300">
+      <a href="index.html">🌍 Reisehelfer</a>
+    </h1>
+    <nav class="space-x-6 hidden md:flex text-lg font-medium">
+      <a href="index.html" class="hover:text-yellow-300 transition-colors duration-300">Startseite</a>
+      <a href="#continent-section" class="hover:text-yellow-300 transition-colors duration-300">Kontinente</a>
+      <a href="#kontakt" class="hover:text-yellow-300 transition-colors duration-300">Kontakt</a>
+    </nav>
+    <!-- Mobile Menu Button -->
+    <button id="menuBtn" class="md:hidden focus:outline-none hover:scale-110 transition-transform duration-200">
+      <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden flex-col bg-blue-700/95 px-6 pb-4 md:hidden z-10">
+    <a href="index.html" class="py-2 hover:text-yellow-300 transition-colors">Startseite</a>
+    <a href="#continent-section" class="py-2 hover:text-yellow-300 transition-colors">Kontinente</a>
+    <a href="#kontakt" class="py-2 hover:text-yellow-300 transition-colors">Kontakt</a>
+  </div>
+</header>
+
+
+<!-- Details -->
+<main class="flex-1 max-w-5xl mx-auto p-8">
+  <button onclick="window.history.back()" class="mb-6 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+    ← Zurück
+  </button>
+
+  <div id="countryDetail" class="bg-white rounded-2xl shadow-lg p-6">
+    <h2 id="countryName" class="text-4xl font-bold text-gray-800 mb-4"></h2>
+    <img id="countryImage" src="" alt="Land" class="w-full h-64 object-cover rounded-lg mb-4">
+    <p id="countryDescription" class="text-gray-700 text-lg mb-6"></p>
+
+    <!-- Galerie -->
+    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Impressionen</h3>
+    <div class="gallery grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="gallery-item">
+        <img id="galleryImg1" src="" alt="Impression 1">
+        <div class="gallery-caption" id="caption1">Bild 1 Beschreibung</div>
+      </div>
+      <div class="gallery-item">
+        <img id="galleryImg2" src="" alt="Impression 2">
+        <div class="gallery-caption" id="caption2">Bild 2 Beschreibung</div>
+      </div>
+      <div class="gallery-item">
+        <img id="galleryImg3" src="" alt="Impression 3">
+        <div class="gallery-caption" id="caption3">Bild 3 Beschreibung</div>
+      </div>
+    </div>
+
+    <!-- Rezensionen -->
+    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Rezensionen</h3>
+    <div id="countryReviews" class="space-y-4 mb-8"></div>
+
+    <!-- Check24-Button -->
+    <div class="mt-6 mb-10">
+      <a id="check24Button" href="#" target="_blank"
+         class="inline-block bg-green-500 text-white px-6 py-3 rounded-lg text-lg font-semibold shadow hover:bg-green-600 transition">
+        ➤ Günstige Flüge + Hotel bei Check24 buchen
+      </a>
+    </div>
+
+    <!-- Formular für neue Rezension -->
+    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Eigene Rezension hinzufügen</h3>
+    <form id="reviewForm" class="space-y-4">
+      <input type="text" id="reviewName" placeholder="Dein Name" required class="w-full border border-gray-300 rounded-lg p-2">
+      <textarea id="reviewText" placeholder="Deine Meinung" required class="w-full border border-gray-300 rounded-lg p-2"></textarea>
+      <label for="reviewRating" class="block font-medium">Bewertung (1-5 Sterne):</label>
+      <select id="reviewRating" required class="border border-gray-300 rounded-lg p-2">
+        <option value="5">5 Sterne</option>
+        <option value="4">4 Sterne</option>
+        <option value="3">3 Sterne</option>
+        <option value="2">2 Sterne</option>
+        <option value="1">1 Stern</option>
+      </select>
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Rezension hinzufügen</button>
+    </form>
+  </div>
+</main>
+
+<footer class="bg-gray-100 text-center text-gray-600 text-sm p-4">
+  © 2025 Reisehelfer – Entdecke die Welt mit uns.
+</footer>
+
+<!-- JavaScript -->
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  const check24Link = "https://urlaub.check24.de/vergleich/2032-6-6-0/Flug%20und%20Hotel%20buchen?wpset=google_reisen_city_brand&gcamid=1065233193&gad_source=1&gad_campaignid=1065233193&gbraid=0AAAAADsjqrVSIEkijEHOwyHq494HMZVSN&gclid=EAIaIQobChMI8I2F8uXajgMV6q2DBx2BPjulEAAYASAAEgK-WvD_BwE";
+
+  const countries = {
+    "Italien": {
+      image: "https://localpedia.de/wp-content/uploads/2017/02/italien-440095129.jpg",
+      description: "Besuche das Kolosseum in Rom, genieße eine Gondelfahrt in Venedig, erkunde die Toskana und entspanne an der Amalfiküste.",
+      gallery: [
+        "https://source.unsplash.com/400x300/?italy,venice",
+        "https://source.unsplash.com/400x300/?italy,rome",
+        "https://source.unsplash.com/400x300/?italy,tuscany"
+      ],
+      reviews: [
+        { name: "Anna Müller", text: "Italien ist einfach traumhaft! Das Essen und die Kultur sind unschlagbar.", rating: 5 },
+        { name: "Luca Rossi", text: "Besonders Venedig war ein unvergessliches Erlebnis – Gondelfahrt ist ein Muss!", rating: 4 }
+      ]
+    },
+    "Japan": {
+      image: "https://www.lonelyplanet.de/fileadmin/media/lp/Magazin/Reportagen/Goldmann_Artikel/Japan-Naturwunder/shutterstockRF_623451695.jpg",
+      description: "Entdecke die Tempel von Kyoto, Tokios Neonlichter, den Fuji und erlebe die Kirschblüte im Frühling.",
+      gallery: [
+        "https://source.unsplash.com/400x300/?japan,kyoto",
+        "https://source.unsplash.com/400x300/?japan,fuji",
+        "https://source.unsplash.com/400x300/?japan,osaka"
+      ],
+      reviews: [
+        { name: "Hiro Tanaka", text: "Kyoto hat mich mit seiner Ruhe und Schönheit fasziniert.", rating: 5 },
+        { name: "Mia Wagner", text: "Die Kirschblüte in Tokio war ein unvergessliches Erlebnis.", rating: 4 }
+      ]
+    },
+    "Brasilien": {
+      image: "https://static.evangelisch.de/get/?daid=00010001MokehoUM2J96Gt55cxRaQaoQALIWO1WB6PGnoqHF6bvA000000371971&dfid=i-62",
+      description: "Bewundere die Christusstatue, erkunde den Amazonas, erlebe Karneval und die Iguazú-Wasserfälle.",
+      gallery: [
+        "https://source.unsplash.com/400x300/?brazil,rio",
+        "https://source.unsplash.com/400x300/?brazil,amazon",
+        "https://source.unsplash.com/400x300/?brazil,iguazu"
+      ],
+      reviews: [
+        { name: "Carlos Silva", text: "Karneval in Rio ist ein wahres Fest für die Sinne.", rating: 5 },
+        { name: "Eva Schmidt", text: "Der Amazonas war eine einzigartige und abenteuerliche Erfahrung.", rating: 4 }
+      ]
+    },
+    "Deutschland": {
+      image: "https://www.interhome.de/upload/travelguide/12875/responsive-images/schwarzwald-schoenste-orte___responsive_1000_370.jpg",
+      description: "Besuche Berlin, wandere im Schwarzwald, entdecke Schloss Neuschwanstein und historische Städte.",
+      gallery: [
+        "https://source.unsplash.com/400x300/?germany,berlin",
+        "https://source.unsplash.com/400x300/?germany,neuschwanstein",
+        "https://source.unsplash.com/400x300/?germany,blackforest"
+      ],
+      reviews: [
+        { name: "Paul Meier", text: "Das Schloss Neuschwanstein ist wie ein Märchen – absolut sehenswert.", rating: 5 },
+        { name: "Clara Hofmann", text: "Berlin ist eine großartige Mischung aus Geschichte und Moderne.", rating: 4 }
+      ]
+    },
+    "Frankreich": {
+      image: "https://eu-images.contentstack.com/v3/assets/blte218090c2a6fb1e2/blt68b32dea62e41e69/66c44d27af393acbd1c55ad2/frankreich-paris-eiffelturm-klein-g-1145422105.jpg?auto=webp&width=768&quality=70",
+      description: "Eiffelturm, Lavendelfelder, Bordeaux, Biarritz und Schloss Versailles warten auf dich.",
+      gallery: [
+        "https://source.unsplash.com/400x300/?france,paris",
+        "https://source.unsplash.com/400x300/?france,provence",
+        "https://source.unsplash.com/400x300/?france,bordeaux"
+      ],
+      reviews: [
+        { name: "Marie Dubois", text: "Die Lavendelfelder in der Provence waren einfach atemberaubend.", rating: 5 },
+        { name: "Julien Morel", text: "Paris ist immer eine Reise wert – der Eiffelturm bei Nacht ist magisch.", rating: 4 }
+      ]
+    },
+    "Kanada": {
+      image: "https://wedesigntrips.com/country/kanada/199986/image-thumb__199986__BlogDetail/kanada-yoho-nationalpark-emerald-lake-berge~-~media--aa5d92e7--query.webp",
+      description: "Erlebe die Niagarafälle, Rocky Mountains, Naturparks und Städte wie Toronto und Vancouver.",
+      gallery: [
+        "https://source.unsplash.com/400x300/?canada,rocky",
+        "https://source.unsplash.com/400x300/?canada,toronto",
+        "https://source.unsplash.com/400x300/?canada,vancouver"
+      ],
+      reviews: [
+        { name: "Emily Johnson", text: "Die Niagarafälle sind atemberaubend, ein Naturwunder!", rating: 5 },
+        { name: "Ben Parker", text: "Wandern in den Rocky Mountains war ein unvergessliches Abenteuer.", rating: 5 }
+      ]
+    },
+    "Ägypten": {
+      image: "https://cdn.urlaubsguru.de/wp-content/uploads/2017/01/iStock-96318973-1200x335.jpg",
+      description: "Pyramiden von Gizeh, Nilkreuzfahrten, Kairo und Tauchgänge im Roten Meer.",
+      gallery: [
+        "https://source.unsplash.com/400x300/?egypt,pyramids",
+        "https://source.unsplash.com/400x300/?egypt,nile",
+        "https://source.unsplash.com/400x300/?egypt,cairo"
+      ],
+      reviews: [
+        { name: "Ali Hassan", text: "Die Pyramiden sind noch beeindruckender als auf Fotos!", rating: 5 },
+        { name: "Nina Krüger", text: "Eine Nilkreuzfahrt ist die perfekte Art, Ägypten zu entdecken.", rating: 4 }
+      ]
+    },
+    "Australien": {
+      image: "https://www.americanexpress.com/de-de/amexcited/media/webp/de-de/amexcited/media/cache/article_intro_hero/cms/2022/12/Sydney-2-GettyImages-646880230.webp?516375",
+      description: "Great Barrier Reef, Sydney Opernhaus, Outback und Traumstrände entdecken.",
+      gallery: [
+        "https://source.unsplash.com/400x300/?australia,reef",
+        "https://source.unsplash.com/400x300/?australia,sydney",
+        "https://source.unsplash.com/400x300/?australia,outback"
+      ],
+      reviews: [
+        { name: "Tom Wilson", text: "Tauchen am Great Barrier Reef war ein absolutes Highlight.", rating: 5 },
+        { name: "Lisa Weber", text: "Sydney ist eine wunderschöne Stadt mit tollem Lifestyle.", rating: 4 }
+      ]
+    },
+    "USA": {
+      image: "https://www.gebeco.de/wp-content/uploads/2024/06/USA_New-York_HeS-1.jpg",
+      description: "Erkunde New Yorks Wolkenkratzer, wandere im Grand Canyon, entspanne in Kalifornien oder erlebe das Nachtleben von Las Vegas.",
+      gallery: [
+        "https://image.jimcdn.com/app/cms/image/transf/none/path/s8977504d83de156b/image/i027ada7eba32308c/version/1700643114/geschichte-der-wolkenkratzer-von-new-york-blick-über-die-wolkenkratzer-von-manhattan-new-york-city-usa.jpg",
+        "https://images.ctfassets.net/bth3mlrehms2/2zvbeEp9yTwoTsk4sjxn9q/080a30255cafab6052d66646a89f74f5/Grand_Canyon__Arizona__USA.jpg?w=1400&q=60&fm=webp",
+        "https://media.tacdn.com/media/attractions-splice-spp-674x446/0c/11/06/f5.jpg",
+      ],
+      reviews: [
+        { name: "John Miller", text: "Der Grand Canyon ist einfach beeindruckend. Ein Muss für jeden Naturliebhaber!", rating: 5 },
+        { name: "Sophie Becker", text: "New York war wie in den Filmen – aufregend, vielfältig, voller Energie.", rating: 4 },
+      ]
+    },
+    "Thailand": {
+      image: "https://www.the-family-project.com/hs-fs/hubfs/Thailand/Thailand-paradies-fuer-familien.jpg?width=2880&height=1920&name=Thailand-paradies-fuer-familien.jpg",
+      description: "Besuche buddhistische Tempel, genieße thailändisches Streetfood, entspanne an tropischen Stränden und entdecke die Natur im Norden.",
+      gallery: [
+        "https://lp-cms-production.imgix.net/2025-01/Shutterstock1172486620.jpg?auto=format,compress&q=72&fit=crop&w=1200",
+        "https://www.fitreisen.de/blog/wp-content/uploads/sites/2/2024/02/Der-Koenigspalast-in-Bangkok-1024x684.jpeg",
+        "https://www.fitreisen.de/blog/wp-content/uploads/sites/2/2024/02/Der-Damnoen-Saduak-Floating-Market.jpeg",
+      ],
+      reviews: [
+        { name: "Lena Krause", text: "Chiang Mai und seine Umgebung sind wunderschön. Die Märkte waren ein Highlight.", rating: 5 },
+        { name: "Michael Weber", text: "Die Strände in Krabi sind paradiesisch. Perfekt zum Schnorcheln.", rating: 4 },
+      ]
+    },
+    "Türkei": {
+      image: "https://i0.gmx.ch/image/000/40161000%2cpd=1%2cf=responsive169-w1900/tuerkei-urlaub-reisen-guenstig-reisen.webp",
+      description: "Erlebe Istanbul zwischen Orient und Okzident, genieße den Blick auf Kappadokien und bade an der Türkischen Riviera.",
+      gallery: [
+        "https://www.reisereporter.de/resizer/v2/5Z4IWM5QMRJUHYUKL4GCFVBFIX.jpg?auth=ab37d633534e8c5c95c2ea66f05a5c29e3907336804e5d9efe3ae1eeea9bfc6f&quality=70&width=596&height=335&smart=true",
+        "https://cdn.urlaubsguru.de/wp-content/uploads/2020/01/Heissluftballon-ueber-Kappadokien-Tuerkei_iStock_166186583.jpg",
+        "https://www.ferienknaller.de/magazin/wp-content/uploads/2023/07/000070-6.jpg",
+      ],
+      reviews: [
+        { name: "Ahmet Yilmaz", text: "Der Ballonflug über Kappadokien war ein unvergessliches Erlebnis!", rating: 5 },
+        { name: "Laura Fischer", text: "Istanbul war lebendig und kulturell beeindruckend.", rating: 4 },
+      ]
+    },
+    "Südafrika": {
+      image: "https://images.prod.bumorca.cloud.fcse.io/X2rHDhybR8v-h2PDBD8CEA6gMJQ=/1196x590/storage.googleapis.com%2Fbumorca-bum-prod%2Fbum-cms%2FGeo%2FAfrika%2FSüdafrika%2Fafrika-suedafrika-kapstadt-panoramabild-berge.jpg",
+      description: "Safari im Kruger Nationalpark, Weinverkostung in Stellenbosch und Kapstadt mit Tafelberg erwarten dich.",
+      gallery: [
+        "https://images.ctfassets.net/bth3mlrehms2/5IKyUOx0abeuxXKKYChZsT/fe9bc6ec72fa590f32c7eed7064ee29c/Kruger_Nationalpark_SA.jpg",
+        "https://viel-unterwegs.de/wp-content/uploads/2024/09/bo-kaap-kapstadt-aussicht-1200x750.jpg",
+        "https://ourtravelwanderlust.de/wp-content/uploads/2022/02/img_3287-1140x855.jpg",
+      ],
+      reviews: [
+        { name: "Nico Brandt", text: "Die Safari war das Highlight meiner Reise – Tiere aus nächster Nähe!", rating: 5 },
+        { name: "Elena Müller", text: "Kapstadt ist eine fantastische Stadt mit atemberaubender Kulisse.", rating: 4 },
+      ]
+    },
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const country = params.get("country");
+
+  function renderReviews(data) {
+    const reviewsContainer = document.getElementById("countryReviews");
+    reviewsContainer.innerHTML = "";
+    data.reviews.forEach(review => {
+      const reviewDiv = document.createElement("div");
+      reviewDiv.classList.add("bg-gray-100", "p-4", "rounded-lg", "shadow");
+      const stars = "⭐".repeat(review.rating);
+      reviewDiv.innerHTML = `<strong>${review.name}</strong> <span class="star">${stars}</span><p>${review.text}</p>`;
+      reviewsContainer.appendChild(reviewDiv);
+    });
+  }
+
+  if (country && countries[country]) {
+    const data = countries[country];
+    document.getElementById("countryName").textContent = country;
+    document.getElementById("countryImage").src = data.image;
+    document.getElementById("countryDescription").textContent = data.description;
+    document.getElementById("galleryImg1").src = data.gallery[0];
+    document.getElementById("galleryImg2").src = data.gallery[1];
+    document.getElementById("galleryImg3").src = data.gallery[2];
+
+    // Bildunterschriften definieren
+    const captions = {
+      "Italien": ["Gondelfahrt in Venedig", "Das Kolosseum in Rom", "Landschaft in der Toskana"],
+      "Japan": ["Tempel in Kyoto", "Fuji vom See aus", "Straßenleben in Osaka"],
+      "Brasilien": ["Aussicht auf Rio", "Regenwald im Amazonas", "Iguazú-Wasserfälle"],
+      "Deutschland": ["Brandenburger Tor in Berlin", "Schloss Neuschwanstein", "Wanderweg im Schwarzwald"],
+      "Frankreich": ["Eiffelturm bei Nacht", "Lavendelfelder in der Provence", "Weinregion Bordeaux"],
+      "Kanada": ["Rocky Mountains", "Skyline von Toronto", "Stadtbild von Vancouver"],
+      "Ägypten": ["Pyramiden von Gizeh", "Nilkreuzfahrt", "Blick über Kairo"],
+      "Australien": ["Great Barrier Reef", "Opernhaus in Sydney", "Wüste im Outback"],
+      "USA": ["New York City Skyline", "Grand Canyon", "Las Vegas bei Nacht"],
+      "Thailand": ["Tempel in Chiang Mai", "Königspalast in Bangkok", "Floating Market"],
+      "Türkei": ["Istanbul Moscheen", "Heißluftballons über Kappadokien", "Strände an der Riviera"],
+      "Südafrika": ["Safari im Krugerpark", "Bunte Häuser in Kapstadt", "Weinberge in Stellenbosch"]
+    };
+
+// Bildunterschriften einfügen, falls vorhanden
+    if (captions[country]) {
+      document.getElementById("caption1").textContent = captions[country][0];
+      document.getElementById("caption2").textContent = captions[country][1];
+      document.getElementById("caption3").textContent = captions[country][2];
+    }
+    // Check24-Button-Link setzen
+    document.getElementById("check24Button").href = check24Link;
+
+    renderReviews(data);
+
+    document.getElementById("reviewForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("reviewName").value;
+      const text = document.getElementById("reviewText").value;
+      const rating = parseInt(document.getElementById("reviewRating").value);
+
+      const newReview = { name, text, rating };
+      data.reviews.push(newReview);
+      renderReviews(data);
+
+      this.reset();
+    });
+  } else {
+    document.getElementById("countryDetail").innerHTML = "<p class='text-red-600 font-bold text-lg'>Land nicht gefunden!</p>";
+  }
+</script>
+</body>
+</html>
+
